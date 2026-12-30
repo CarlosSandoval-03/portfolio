@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/CarlosSandoval-03/portfolio/compare/v1.0.0...v1.1.0) (2026-12-30)
+
+
+### Features
+
+* **blog:** add markdown posts, post pages and an rss feed ([16a3be5](https://github.com/CarlosSandoval-03/portfolio/commit/16a3be5b8609372e63f762e5176ae7bae33a7efa))
+* **blog:** add the blog, project docs and the mit license ([ac6196d](https://github.com/CarlosSandoval-03/portfolio/commit/ac6196d865761df40547deb986724345aa71fc0d))
+
 ## 1.0.0 (2026-12-30)
 
 
