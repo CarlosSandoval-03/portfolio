@@ -1,0 +1,70 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import TagList from '@/components/TagList.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import '@/styles/prose.css';
+import { formatDate, toIsoDate } from '@/utils/dates';
+import { getPublishedPosts, readingMinutes } from '@/utils/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, tags } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  article={{ publishedTime: pubDate, modifiedTime: updatedDate, tags }}
+>
+  <article class="mx-auto max-w-2xl">
+    <a
+      href="/blog"
+      class="group text-muted hover:text-foreground text-sm transition-colors"
+    >
+      <span
+        class="text-accent mr-1 inline-block transition-transform group-hover:-translate-x-0.5"
+        aria-hidden="true"
+      >
+        ←
+      </span>
+      Blog
+    </a>
+
+    <header class="motion-safe:animate-rise mt-8">
+      <p class="text-subtle font-mono text-xs tracking-wide uppercase">
+        <time datetime={toIsoDate(pubDate)}>{formatDate(pubDate)}</time>
+        <span class="before:mx-1.5 before:content-['·']">
+          {readingMinutes(post)} min de lectura
+        </span>
+      </p>
+      <h1 class="mt-4 text-3xl font-semibold tracking-tighter text-balance sm:text-4xl">
+        {title}
+      </h1>
+      <p class="text-muted mt-4 text-lg text-pretty">{description}</p>
+      {tags.length > 0 && (
+        <div class="mt-6">
+          <TagList tags={tags} label="Etiquetas" />
+        </div>
+      )}
+    </header>
+
+    <div class="prose border-border mt-10 border-t pt-10">
+      <Content />
+    </div>
+
+    {updatedDate && (
+      <p class="text-subtle border-border mt-12 border-t pt-6 font-mono text-xs">
+        Actualizado el{' '}
+        <time datetime={toIsoDate(updatedDate)}>{formatDate(updatedDate)}</time>
+      </p>
+    )}
+  </article>
+</BaseLayout>

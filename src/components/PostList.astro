@@ -1,0 +1,44 @@
+---
+import { formatDate, toIsoDate } from '@/utils/dates';
+import { postPath, readingMinutes, type Post } from '@/utils/posts';
+
+interface Props {
+  posts: readonly Post[];
+  headingTag?: 'h2' | 'h3';
+}
+
+const { posts, headingTag: Heading = 'h2' } = Astro.props;
+---
+
+<ol class="divide-border border-border divide-y border-y">
+  {posts.map((post) => (
+    <li>
+      <article class="grid gap-x-8 gap-y-2 py-6 sm:grid-cols-[11rem_1fr]">
+        <p class="text-subtle pt-1 font-mono text-xs tracking-wide uppercase">
+          <time datetime={toIsoDate(post.data.pubDate)}>
+            {formatDate(post.data.pubDate)}
+          </time>
+        </p>
+        <div>
+          <Heading class="text-lg font-medium tracking-tight">
+            <a
+              href={postPath(post)}
+              class="hover:text-accent transition-colors"
+            >
+              {post.data.title}
+            </a>
+            {post.data.draft && (
+              <span class="border-border text-subtle ml-2 rounded-full border px-2 py-0.5 align-middle font-mono text-xs font-normal">
+                borrador
+              </span>
+            )}
+          </Heading>
+          <p class="text-muted mt-2 leading-relaxed">{post.data.description}</p>
+          <p class="text-subtle mt-3 font-mono text-xs">
+            {readingMinutes(post)} min de lectura
+          </p>
+        </div>
+      </article>
+    </li>
+  ))}
+</ol>

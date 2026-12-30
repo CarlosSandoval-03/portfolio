@@ -9,3 +9,12 @@ export const formatMonth = (yearMonth: string) =>
 
 export const formatPeriod = (start: string, end: string | null) =>
   `${formatMonth(start)} – ${end ? formatMonth(end) : 'presente'}`;
+
+const dateFormatter = new Intl.DateTimeFormat('es', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+
+export const formatDate = (date: Date) => dateFormatter.format(date);
+
+export const toIsoDate = (date: Date) => date.toISOString().slice(0, 10);

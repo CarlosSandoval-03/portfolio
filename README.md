@@ -39,6 +39,21 @@ scripts/
 └── check-site.mjs  Uptime, security header and deploy verification
 ```
 
+## Writing a post
+
+Posts are Markdown files in `src/content/blog/`. The file name is the URL: `my-post.md` is served at `/blog/my-post`. Copy `plantilla.md` to start one.
+
+| Field         | Required | Purpose                                          |
+| ------------- | -------- | ------------------------------------------------ |
+| `title`       | Yes      | Post title                                       |
+| `description` | Yes      | Summary shown in the list, metadata and the feed |
+| `pubDate`     | Yes      | Publication date (`YYYY-MM-DD`)                  |
+| `updatedDate` | No       | Date of the last update                          |
+| `tags`        | No       | List of tags                                     |
+| `draft`       | No       | `true` hides the post from production builds     |
+
+Drafts are visible with `pnpm dev` and left out of `pnpm build`, the sitemap and the RSS feed at `/rss.xml`.
+
 ## Commits and releases
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org) and are validated locally by a `commit-msg` hook and in CI. Besides the standard types, `content` is available for posts and copy changes.
