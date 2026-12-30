@@ -1,0 +1,40 @@
+---
+import ExternalLink from '@/components/ExternalLink.astro';
+import { build } from '@/config/build';
+import { site, socialLinks } from '@/config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-border border-t">
+  <div class="wrapper text-muted flex flex-col gap-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+    <p>
+      © {year} {site.name}
+    </p>
+
+    <ul class="flex gap-5">
+      {socialLinks.map(({ label, href }) => (
+        <li>
+          <ExternalLink href={href}>{label}</ExternalLink>
+        </li>
+      ))}
+    </ul>
+
+    <p class="text-subtle font-mono text-xs">
+      <a
+        href={`${site.repositoryUrl}/releases`}
+        class="hover:text-foreground transition-colors"
+      >
+        v{build.version}
+      </a>
+      {build.commitUrl && (
+        <a
+          href={build.commitUrl}
+          class="hover:text-foreground transition-colors before:mx-1.5 before:content-['·']"
+        >
+          {build.shortCommit}
+        </a>
+      )}
+    </p>
+  </div>
+</footer>

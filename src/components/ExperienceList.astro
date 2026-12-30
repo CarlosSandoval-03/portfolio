@@ -1,0 +1,46 @@
+---
+import TagList from '@/components/TagList.astro';
+import type { Role } from '@/data/experience';
+import { formatPeriod } from '@/utils/dates';
+
+interface Props {
+  roles: readonly Role[];
+  detailed?: boolean;
+}
+
+const { roles, detailed = false } = Astro.props;
+---
+
+<ol class="divide-border border-border divide-y border-y">
+  {roles.map((role) => (
+    <li class="grid gap-x-8 gap-y-2 py-6 sm:grid-cols-[11rem_1fr]">
+      <p class="text-subtle pt-1 font-mono text-xs tracking-wide uppercase">
+        {formatPeriod(role.start, role.end)}
+      </p>
+
+      <div>
+        <h3 class="text-lg font-medium tracking-tight">{role.title}</h3>
+        <p class="text-accent text-sm font-medium">{role.company}</p>
+
+        {detailed ? (
+          <ul class="text-muted marker:text-border mt-4 list-disc space-y-2 pl-4 leading-relaxed">
+            {role.highlights.map((highlight) => (
+              <li>{highlight}</li>
+            ))}
+          </ul>
+        ) : (
+          <p class="text-muted mt-2 leading-relaxed">{role.summary}</p>
+        )}
+
+        {detailed && (
+          <div class="mt-5">
+            <TagList
+              tags={role.tags}
+              label={`Habilidades en ${role.company}`}
+            />
+          </div>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>

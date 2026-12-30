@@ -1,0 +1,132 @@
+---
+import ButtonLink from '@/components/ButtonLink.astro';
+import ContactSection from '@/components/ContactSection.astro';
+import ExperienceList from '@/components/ExperienceList.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { site } from '@/config/site';
+import { employment, researchAndProjects } from '@/data/experience';
+import { projects } from '@/data/projects';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatMonth } from '@/utils/dates';
+
+const currentRoles = [...employment, ...researchAndProjects].filter(
+  (role) => role.end === null,
+);
+const featuredProjects = projects.filter((project) => project.featured);
+
+const facts = [
+  {
+    value: '2+',
+    label: 'años en calidad de software, entre Electronic Arts y Globant',
+  },
+  {
+    value: '12k+',
+    label: 'usuarios de BetterCampus, donde desarrollo el backend',
+  },
+  {
+    value: 'Top 10%',
+    label: 'mundial en el AI Incident Response Sprint de Apart Research',
+  },
+];
+---
+
+<BaseLayout>
+  <section class="grid items-end gap-12 pt-4 pb-20 sm:pt-10 sm:pb-28 lg:grid-cols-[1fr_19rem]">
+    <div>
+      <p class="text-muted motion-safe:animate-rise flex items-center gap-2.5 font-mono text-sm">
+        <span class="bg-accent size-1.5 rounded-full" aria-hidden="true"></span>
+        {site.location}
+      </p>
+
+      <h1 class="motion-safe:animate-rise mt-6 text-5xl leading-none font-semibold tracking-tighter text-balance [animation-delay:80ms] sm:text-7xl">
+        {site.name}
+      </h1>
+
+      <p class="text-muted motion-safe:animate-rise mt-5 max-w-2xl text-xl tracking-tight text-balance [animation-delay:160ms] sm:text-2xl">
+        {site.role} enfocado en{' '}
+        <span class="text-foreground">backend, DevOps/SRE y calidad</span>.
+      </p>
+
+      <p class="text-muted motion-safe:animate-rise mt-6 max-w-xl leading-relaxed text-pretty [animation-delay:240ms]">
+        En Electronic Arts diseño y ejecuto los planes de prueba de las
+        funciones en vivo de Skate. Antes automaticé pruebas web, móviles y de
+        API para Disney Parks en Globant. Desde 2023 desarrollo el backend de
+        BetterCampus, que tiene más de 12 mil usuarios.
+      </p>
+
+      <div class="motion-safe:animate-rise mt-10 flex flex-wrap items-center gap-3 [animation-delay:320ms]">
+        <ButtonLink href="/projects">Ver proyectos</ButtonLink>
+        <ButtonLink href="/about" variant="secondary">
+          Sobre mí
+        </ButtonLink>
+      </div>
+    </div>
+
+    <aside
+      aria-labelledby="now-title"
+      class="border-border bg-surface/40 motion-safe:animate-rise rounded-2xl border p-6 backdrop-blur-sm [animation-delay:400ms]"
+    >
+      <h2
+        id="now-title"
+        class="text-subtle font-mono text-xs tracking-wide uppercase"
+      >
+        Actualmente
+      </h2>
+      <ul class="divide-border mt-2 divide-y">
+        {currentRoles.map((role) => (
+          <li class="py-4 last:pb-0">
+            <p class="font-medium tracking-tight">{role.title}</p>
+            <p class="text-accent text-sm font-medium">{role.company}</p>
+            <p class="text-subtle mt-1 font-mono text-xs">
+              Desde {formatMonth(role.start)}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </section>
+
+  <section aria-label="En cifras">
+    <dl class="divide-border border-border grid divide-y border-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      {facts.map(({ value, label }) => (
+        <div class="flex flex-col-reverse gap-2 py-6 sm:px-8 sm:first:pl-0 sm:last:pr-0">
+          <dt class="text-muted text-sm leading-relaxed text-pretty">
+            {label}
+          </dt>
+          <dd class="font-mono text-4xl font-medium tracking-tighter">
+            {value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section aria-labelledby="experience-title" class="mt-24">
+    <SectionHeading
+      id="experience-title"
+      title="Experiencia"
+      link={{ label: 'Trayectoria completa', href: '/about#experience-title' }}
+    />
+    <ExperienceList roles={employment} />
+  </section>
+
+  <section aria-labelledby="projects-title" class="mt-24">
+    <SectionHeading
+      id="projects-title"
+      title="Proyectos"
+      link={{ label: 'Todos los proyectos', href: '/projects' }}
+    />
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {featuredProjects.map((project) => (
+        <li>
+          <ProjectCard project={project} />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="mt-24">
+    <ContactSection />
+  </div>
+</BaseLayout>

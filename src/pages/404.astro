@@ -1,0 +1,16 @@
+---
+import ButtonLink from '@/components/ButtonLink.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const title = 'Página no encontrada';
+const description = 'La página que buscas no existe o cambió de lugar.';
+---
+
+<BaseLayout title={title} description={description}>
+  <p class="text-accent mb-4 font-mono text-sm">Error 404</p>
+  <PageHeader title={title} description={description} />
+  <div class="mt-10 flex">
+    <ButtonLink href="/">Volver al inicio</ButtonLink>
+  </div>
+</BaseLayout>

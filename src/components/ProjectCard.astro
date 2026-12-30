@@ -1,0 +1,42 @@
+---
+import ExternalLink from '@/components/ExternalLink.astro';
+import TagList from '@/components/TagList.astro';
+import type { Project } from '@/data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { title, category, description, stack, links, highlight } =
+  Astro.props.project;
+---
+
+<article class="border-border bg-surface/40 hover:border-accent/50 hover:bg-surface flex h-full flex-col rounded-2xl border p-6 transition-colors">
+  <div class="flex items-center justify-between gap-4">
+    <p class="text-subtle font-mono text-xs tracking-wide uppercase">
+      {category}
+    </p>
+    {highlight && (
+      <p class="bg-accent/10 text-accent rounded-full px-2.5 py-0.5 font-mono text-xs">
+        {highlight}
+      </p>
+    )}
+  </div>
+
+  <h3 class="mt-4 text-lg font-medium tracking-tight">{title}</h3>
+
+  <p class="text-muted mt-2 mb-6 leading-relaxed">{description}</p>
+
+  <div class="mt-auto space-y-5">
+    {links && (
+      <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+        {links.map(({ label, href }) => (
+          <li>
+            <ExternalLink href={href}>{label}</ExternalLink>
+          </li>
+        ))}
+      </ul>
+    )}
+    <TagList tags={stack} label={`Tecnologías de ${title}`} />
+  </div>
+</article>

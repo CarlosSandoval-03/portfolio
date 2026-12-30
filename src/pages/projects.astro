@@ -1,0 +1,43 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { projects } from '@/data/projects';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const title = 'Proyectos';
+const description =
+  'Un producto en producción, mi trabajo de grado, un hackatón de seguridad en IA y código abierto.';
+
+const OPEN_SOURCE = 'Código abierto';
+
+const sections = [
+  {
+    id: 'featured-title',
+    title: 'Producto e investigación',
+    projects: projects.filter(({ category }) => category !== OPEN_SOURCE),
+  },
+  {
+    id: 'open-source-title',
+    title: OPEN_SOURCE,
+    projects: projects.filter(({ category }) => category === OPEN_SOURCE),
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHeader title={title} description={description} />
+
+  {sections.map((section) => (
+    <section aria-labelledby={section.id} class="mt-16">
+      <SectionHeading id={section.id} title={section.title} />
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {section.projects.map((project) => (
+          <li>
+            <ProjectCard project={project} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>

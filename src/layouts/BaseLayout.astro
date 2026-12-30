@@ -1,0 +1,44 @@
+---
+import BaseHead from '@/components/BaseHead.astro';
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import { site } from '@/config/site';
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.locale} data-theme="dark">
+  <head>
+    <BaseHead title={title} description={description} />
+  </head>
+  <body class="relative isolate flex min-h-dvh flex-col">
+    <a
+      href="#main-content"
+      class="bg-foreground text-background sr-only rounded-md px-4 py-2 text-sm focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30"
+    >
+      Saltar al contenido
+    </a>
+
+    <div
+      class="backdrop-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem]"
+      aria-hidden="true"
+    >
+      <div class="backdrop-grid size-full"></div>
+    </div>
+
+    <Header />
+
+    <main id="main-content" class="wrapper flex-1 pt-14 pb-24 sm:pt-20">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

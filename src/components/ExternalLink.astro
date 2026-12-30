@@ -1,0 +1,27 @@
+---
+interface Props {
+  href: string;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[
+    'group hover:text-foreground inline-flex items-center gap-1 transition-colors',
+    className,
+  ]}
+>
+  <slot />
+  <span
+    class="text-subtle group-hover:text-accent font-mono text-xs transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+    aria-hidden="true"
+  >
+    ↗
+  </span>
+  <span class="sr-only">(se abre en una pestaña nueva)</span>
+</a>

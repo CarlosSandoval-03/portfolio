@@ -1,0 +1,92 @@
+---
+import ContactSection from '@/components/ContactSection.astro';
+import ExperienceList from '@/components/ExperienceList.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import TagList from '@/components/TagList.astro';
+import { education } from '@/data/education';
+import { employment, researchAndProjects } from '@/data/experience';
+import { skillGroups } from '@/data/skills';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatPeriod } from '@/utils/dates';
+
+const title = 'Sobre mí';
+const description =
+  'Ingeniero de QA y desarrollador backend en Bogotá, con experiencia en Electronic Arts, Globant y BetterCampus.';
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHeader title={title} />
+
+  <div class="text-muted mt-8 max-w-2xl space-y-5 text-lg leading-relaxed">
+    <p>
+      Soy ingeniero de QA y desarrollador backend. Llevo más de dos años
+      probando productos que usa mucha gente: primero microservicios en la nube
+      para Disney Parks en <span class="text-foreground">Globant</span> y ahora
+      un videojuego AAA en <span class="text-foreground">Electronic Arts</span>.
+    </p>
+    <p>
+      Cubro el ciclo de calidad completo. Reviso los requisitos con producto y
+      desarrollo, los convierto en casos y planes de prueba trazables, corro las
+      suites funcionales y de regresión, y sigo cada defecto hasta validar la
+      corrección. Trabajo bien cuando los requisitos todavía no están claros, y
+      prefiero encontrar los riesgos y los vacíos de cobertura antes de que
+      lleguen a producción.
+    </p>
+    <p>
+      En automatización, construí el framework de pruebas de un equipo de
+      microservicios sobre AWS Lambda, con pruebas de API y de integración, y
+      programo a diario en Python, Java y TypeScript. Como además desarrollo el
+      backend de <span class="text-foreground">BetterCampus</span>, que tiene
+      más de 12 mil usuarios, sé por dónde suelen romperse los sistemas y cómo
+      escribir un reporte de bug que un desarrollador pueda resolver de
+      inmediato.
+    </p>
+  </div>
+
+  <section aria-labelledby="experience-title" class="mt-24">
+    <SectionHeading id="experience-title" title="Experiencia laboral" />
+    <ExperienceList roles={employment} detailed />
+  </section>
+
+  <section aria-labelledby="research-title" class="mt-24">
+    <SectionHeading id="research-title" title="Investigación y proyectos" />
+    <ExperienceList roles={researchAndProjects} detailed />
+  </section>
+
+  <section aria-labelledby="education-title" class="mt-24">
+    <SectionHeading id="education-title" title="Formación" />
+    <ol class="divide-border border-border divide-y border-y">
+      {education.map(({ title, institution, start, end, detail }) => (
+        <li class="grid gap-x-8 gap-y-2 py-6 sm:grid-cols-[11rem_1fr]">
+          <p class="text-subtle pt-1 font-mono text-xs tracking-wide uppercase">
+            {formatPeriod(start, end)}
+          </p>
+          <div>
+            <h3 class="text-lg font-medium tracking-tight">{title}</h3>
+            <p class="text-accent text-sm font-medium">{institution}</p>
+            {detail && <p class="text-muted mt-2 leading-relaxed">{detail}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="skills-title" class="mt-24">
+    <SectionHeading id="skills-title" title="Habilidades" />
+    <dl class="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+      {skillGroups.map(({ title, skills }) => (
+        <div>
+          <dt class="mb-3 font-medium tracking-tight">{title}</dt>
+          <dd>
+            <TagList tags={skills} label={title} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <div class="mt-24">
+    <ContactSection />
+  </div>
+</BaseLayout>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://csandovalc.dev/sitemap-index.xml

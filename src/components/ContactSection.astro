@@ -1,0 +1,27 @@
+---
+import ExternalLink from '@/components/ExternalLink.astro';
+import { socialLinks } from '@/config/site';
+---
+
+<section
+  aria-labelledby="contact-title"
+  class="border-border bg-surface/40 rounded-3xl border px-6 py-12 sm:px-12 sm:py-16"
+>
+  <h2
+    id="contact-title"
+    class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
+  >
+    ¿Hablamos?
+  </h2>
+  <p class="text-muted mt-4 max-w-xl text-lg text-pretty">
+    La forma más directa de contactarme es LinkedIn. Mi código está en GitHub.
+  </p>
+
+  <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-lg font-medium">
+    {socialLinks.map(({ label, href }) => (
+      <li>
+        <ExternalLink href={href}>{label}</ExternalLink>
+      </li>
+    ))}
+  </ul>
+</section>
