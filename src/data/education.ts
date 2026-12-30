@@ -2,13 +2,19 @@ export interface Study {
   title: string;
   institution: string;
   start: string;
-  end: string;
+  end: string | null;
   detail?: string;
 }
 
 const UNAL = 'Universidad Nacional de Colombia';
 
 export const education: readonly Study[] = [
+  {
+    title: 'Maestría en Ingeniería - Ingeniería de Sistemas y Computación',
+    institution: UNAL,
+    start: '2027-02',
+    end: null,
+  },
   {
     title: 'Ingeniería de Sistemas y Computación',
     institution: UNAL,
