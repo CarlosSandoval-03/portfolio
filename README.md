@@ -140,3 +140,7 @@ Versions follow [Semantic Versioning](https://semver.org). [Release Please](http
 Report a vulnerability privately through [GitHub security advisories](https://github.com/CarlosSandoval-03/portfolio/security/advisories/new). The site publishes the same address in `/.well-known/security.txt`.
 
 The security model and the rules it imposes on the code are described in [docs/architecture.md](docs/architecture.md#security-model).
+
+## License
+
+Released under the [MIT License](LICENSE).
