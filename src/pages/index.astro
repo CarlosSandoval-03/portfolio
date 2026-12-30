@@ -2,6 +2,7 @@
 import ButtonLink from '@/components/ButtonLink.astro';
 import ContactSection from '@/components/ContactSection.astro';
 import ExperienceList from '@/components/ExperienceList.astro';
+import PostList from '@/components/PostList.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import SectionHeading from '@/components/SectionHeading.astro';
 import { site } from '@/config/site';
@@ -9,11 +10,15 @@ import { employment, researchAndProjects } from '@/data/experience';
 import { projects } from '@/data/projects';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { formatMonth } from '@/utils/dates';
+import { getPublishedPosts } from '@/utils/posts';
+
+const LATEST_POSTS = 3;
 
 const currentRoles = [...employment, ...researchAndProjects].filter(
   (role) => role.end === null,
 );
 const featuredProjects = projects.filter((project) => project.featured);
+const latestPosts = (await getPublishedPosts()).slice(0, LATEST_POSTS);
 
 const facts = [
   {
@@ -125,6 +130,17 @@ const facts = [
       ))}
     </ul>
   </section>
+
+  {latestPosts.length > 0 && (
+    <section aria-labelledby="posts-title" class="mt-24">
+      <SectionHeading
+        id="posts-title"
+        title="Últimos artículos"
+        link={{ label: 'Todos los artículos', href: '/blog' }}
+      />
+      <PostList posts={latestPosts} headingTag="h3" />
+    </section>
+  )}
 
   <div class="mt-24">
     <ContactSection />

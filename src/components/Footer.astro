@@ -1,7 +1,7 @@
 ---
 import ExternalLink from '@/components/ExternalLink.astro';
 import { build } from '@/config/build';
-import { site, socialLinks } from '@/config/site';
+import { blog, site, socialLinks } from '@/config/site';
 
 const year = new Date().getFullYear();
 ---
@@ -18,6 +18,11 @@ const year = new Date().getFullYear();
           <ExternalLink href={href}>{label}</ExternalLink>
         </li>
       ))}
+      <li>
+        <a href={blog.feedPath} class="hover:text-foreground transition-colors">
+          RSS
+        </a>
+      </li>
     </ul>
 
     <p class="text-subtle font-mono text-xs">

@@ -1,5 +1,5 @@
 ---
-import BaseHead from '@/components/BaseHead.astro';
+import BaseHead, { type ArticleMeta } from '@/components/BaseHead.astro';
 import Footer from '@/components/Footer.astro';
 import Header from '@/components/Header.astro';
 import { site } from '@/config/site';
@@ -8,15 +8,16 @@ import '@/styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  article?: ArticleMeta;
 }
 
-const { title, description } = Astro.props;
+const { title, description, article } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={site.locale} data-theme="dark">
   <head>
-    <BaseHead title={title} description={description} />
+    <BaseHead title={title} description={description} article={article} />
   </head>
   <body class="relative isolate flex min-h-dvh flex-col">
     <a

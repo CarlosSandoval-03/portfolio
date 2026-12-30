@@ -8,6 +8,12 @@ export const site = {
   repositoryUrl: 'https://github.com/CarlosSandoval-03/portfolio',
 } as const;
 
+export const blog = {
+  description: 'Notas sobre lo que hago y lo que voy aprendiendo.',
+  feedTitle: `Blog de ${site.name}`,
+  feedPath: '/rss.xml',
+} as const;
+
 export const navigation = [
   { label: 'Proyectos', href: '/projects' },
   { label: 'Blog', href: '/blog' },
