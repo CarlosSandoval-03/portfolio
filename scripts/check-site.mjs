@@ -3,6 +3,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
 
 const PAGES = ['/', '/projects', '/blog', '/about'];
+const MISSING_PAGE = '/this-page-does-not-exist';
 
 const REQUIRED_HEADERS = {
   'strict-transport-security': /max-age=\d+/,
@@ -48,20 +49,31 @@ async function checkPage(path) {
   return failures;
 }
 
-async function checkNotFound() {
-  const path = '/this-page-does-not-exist';
+async function checkNotFound(path) {
   const response = await request(path);
   return response.status === 404
     ? []
     : [`${path} responded ${response.status}, expected 404`];
 }
 
-async function waitForCommit(expectedCommit) {
-  for (let attempt = 1; attempt <= DEPLOY_ATTEMPTS; attempt += 1) {
+const reportUnreachable = (check) => (path) =>
+  check(path).catch((error) => [
+    `${path} is unreachable: ${error.cause?.code ?? error.message}`,
+  ]);
+
+async function readDeployedCommit() {
+  try {
     const response = await request('/version.json');
     const { commit } = response.ok ? await response.json() : {};
+    return commit;
+  } catch {
+    return undefined;
+  }
+}
 
-    if (commit === expectedCommit) return [];
+async function waitForCommit(expectedCommit) {
+  for (let attempt = 1; attempt <= DEPLOY_ATTEMPTS; attempt += 1) {
+    if ((await readDeployedCommit()) === expectedCommit) return [];
     if (attempt < DEPLOY_ATTEMPTS) await sleep(DEPLOY_RETRY_DELAY_MS);
   }
 
@@ -73,8 +85,8 @@ const deployFailures = options['expect-commit']
   : [];
 
 const pageFailures = await Promise.all([
-  ...PAGES.map(checkPage),
-  checkNotFound(),
+  ...PAGES.map(reportUnreachable(checkPage)),
+  reportUnreachable(checkNotFound)(MISSING_PAGE),
 ]);
 
 const failures = [...deployFailures, ...pageFailures.flat()];
